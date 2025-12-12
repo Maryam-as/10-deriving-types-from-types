@@ -2,15 +2,15 @@
  * Mapped types
  */
 type Operations = {
-  add: (a: number, b: number) => number;
-  subtract: (a: number, b: number) => number;
+  readonly add: (a: number, b: number) => number;
+  readonly subtract: (a: number, b: number) => number;
 };
 
 // mapped type
 // By adding a `?` after the mapped key, all properties in the resulting type become optional
-// Adding `readonly` before the mapped key makes all properties in the resulting type immutable
+// Using `-readonly` before the mapped key removes the readonly modifier from all properties in the resulting type
 type Results<T> = {
-  readonly [Key in keyof T]?: number;
+  -readonly [Key in keyof T]?: number;
 };
 
 let mathOperations: Operations = {
@@ -28,5 +28,4 @@ let mathResults: Results<Operations> = {
   subtract: mathOperations.subtract(5, 2),
 };
 
-// Cannot assign to 'add' because it is a read-only property.
 mathResults.add = 10;
