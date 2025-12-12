@@ -27,3 +27,20 @@ function loadData(settings: Settings) {
 // }
 
 loadData(settings);
+
+// Using TypeScript typeof operator for quickly getting the type of a (potentially complex) function.
+
+function sum(a: number, b: number) {
+  return a + b;
+}
+
+function subtract(a: number, b: number) {
+  return a - b;
+}
+
+type SumFn = typeof sum;
+type SubtractFn = typeof subtract;
+
+function performMathAction(cb: SumFn | SubtractFn) {
+  // ...
+}
