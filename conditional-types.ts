@@ -27,3 +27,33 @@ type Example1 = GetElementType<StringArray>;
 // - If using `: never`, Example2 becomes `never`
 // - If using `: T`, Example2 becomes the original type (string)
 type Example2 = GetElementType<typeof text>;
+
+// Conditional type - another example
+type FullnamePerson = {
+  firstName: string;
+  lastName: string;
+};
+
+type FullnameOrNothing<T> = T extends FullnamePerson ? string : never;
+
+function getFullname<T extends object>(person: T): FullnameOrNothing<T> {
+  if (
+    'firstName' in person &&
+    'lastName' in person &&
+    person.firstName &&
+    person.lastName
+  ) {
+    return `${person.firstName} ${person.lastName}` as FullnameOrNothing<T>;
+  }
+
+  throw new Error('No firstname and / or lastname found.');
+}
+
+// const name1: never
+const name1 = getFullname({});
+
+// const name2: never
+const name2 = getFullname({ firstName: 'Max' });
+
+// const name3: string
+const name3 = getFullname({ firstName: 'Max', lastName: 'Schwarzmuller' });
