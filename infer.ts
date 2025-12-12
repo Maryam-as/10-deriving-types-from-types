@@ -14,4 +14,8 @@ type AddFn = typeof add;
 type ReturnValueType<T> = T extends (...args: any[]) => infer RV ? RV : never;
 
 // type AddFnReturnValueType = number
-type AddFnReturnValueType = ReturnValueType<AddFn>;
+// type AddFnReturnValueType = ReturnValueType<AddFn>;
+
+// Using TypeScript’s built-in `ReturnType` utility to extract the return type of a function
+// type AddFnReturnValueType = number
+type AddFnReturnValueType = ReturnType<AddFn>;
