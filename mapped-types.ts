@@ -7,8 +7,9 @@ type Operations = {
 };
 
 // mapped type
+// By adding a `?` after the mapped key, all properties in the resulting type become optional
 type Results<T> = {
-  [Key in keyof T]: number;
+  [Key in keyof T]?: number;
 };
 
 let mathOperations: Operations = {
