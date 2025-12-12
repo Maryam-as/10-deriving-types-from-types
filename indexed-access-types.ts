@@ -20,3 +20,9 @@ type AppUser = {
 };
 
 type Perms = AppUser['permissions'];
+
+// Accessing Array Elements with Indexed Access Types
+type Perm = Perms[number];
+
+type Names = string[];
+type Name = Names[number];
